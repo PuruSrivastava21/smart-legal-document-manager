@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ document.title }} | Management</title>
+    <style>
+        /* Base Reset & Background */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at top left, #1e293b, #0f172a);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #f1f5f9;
+        }
+
+        /* The Card Container */
+        .card {
+            background-color: #1e293b;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 550px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        h2 {
+            margin: 0 0 1.5rem 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        h3 {
+            margin: 2.5rem 0 1rem 0;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #64748b;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 0.6rem;
+        }
+
+        /* Main Action Buttons */
+        .action-bar {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: white;
+            flex: 2;
+        }
+
+        .btn-delete-doc {
+            background-color: transparent;
+            border: 1px solid #ef4444;
+            color: #ef4444;
+            flex: 1;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-delete-doc:hover {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        /* Version List */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .version-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .version-info {
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        .version-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Links within the list */
+        .link-compare {
+            color: #6366f1;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(99, 102, 241, 0.1);
+            padding: 4px 10px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .link-compare:hover {
+            background: rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+        }
+
+        .link-delete-v {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: color 0.2s;
+        }
+
+        .link-delete-v:hover {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>{{ document.title }}</h2>
+
+    <div class="action-bar">
+        <a href="/update/{{document.id}}/" class="btn btn-edit">Edit Content</a>
+        <a href="/delete-document/{{document.id}}/" class="btn btn-delete-doc">Delete</a>
+    </div>
+
+    <h3>Document Versions</h3>
+
+    <ul>
+        {% for v in versions %}
+        <li class="version-item">
+            <span class="version-info">Version {{ v.version_number }}</span>
+            
+            <div class="version-actions">
+                {% if v.version_number > 1 %}
+                <a href="/compare/{{v.id|add:'-1'}}/{{v.id}}/" class="link-compare">Compare</a>
+                {% endif %}
+                
+                <a href="/delete-version/{{v.id}}/" class="link-delete-v">Delete</a>
+            </div>
+        </li>
+        {% empty %}
+        <li class="version-item" style="color: #475569; font-style: italic;">No history available.</li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
